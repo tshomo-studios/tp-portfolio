@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  /* Nav row (4rem) + marquee strip (2.25rem). Used for full-height sections. */
+  --header-h: 6.25rem;
 }
 
 @theme inline {
@@ -10,12 +12,36 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-antonio);
+  --color-accent: #c7ff4a;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  --animate-role-in: role-in 0.35s ease both;
+
+  @keyframes role-in {
+    from { opacity: 0.2; transform: translateY(0.2em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* "Hi" and the waving hand take turns in the portrait badge. */
+  --animate-badge-swap: badge-swap 4.8s ease-in-out infinite;
+
+  @keyframes badge-swap {
+    0%, 42% { transform: translateY(0); }
+    50%, 92% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
