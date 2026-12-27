@@ -1,15 +1,19 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { submitQuote } from "@/app/quote/actions";
 import { quoteFlows } from "@/data/quote-flows";
-import { getService } from "@/data/services";
+import { getService, serviceColors } from "@/data/services";
 import type { Answers, ContactDetails, Discipline, Question } from "@/types";
 import { QuoteSelector } from "./QuoteSelector";
 import { StepRenderer } from "./StepRenderer";
 import { ProgressBar } from "./ProgressBar";
 import { Summary } from "./Summary";
+import { applyPageColors, expandIntoPage } from "./expandIntoPage";
+
+// Pause after a single-choice pick so the selection shows before moving on.
+const AUTO_ADVANCE_MS = 350;
 
 const emptyContact: ContactDetails = { name: "", email: "", phone: "" };
 
@@ -28,6 +32,17 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [pending, startTransition] = useTransition();
+  const advanceTimer = useRef<number | undefined>(undefined);
+
+  // Never auto-advance after the step changed some other way (e.g. Back).
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), [step, service]);
+
+  // While a service is chosen the whole page takes on its card's colours.
+  useEffect(() => {
+    applyPageColors(service ? serviceColors[service] : null);
+  }, [service]);
+  // Restore the site colours when leaving the quote page.
+  useEffect(() => () => applyPageColors(null), []);
 
   function chooseService(id: Discipline | null) {
     setService(id);
@@ -37,8 +52,12 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
     window.history.replaceState(null, "", id ? `?service=${id}` : "/quote");
   }
 
-  // Step 0: pick a service
-  if (!service) return <QuoteSelector onSelect={chooseService} />;
+  // Step 0: pick a service. The clicked card expands to fill the screen first.
+  if (!service) {
+    return (
+      <QuoteSelector onSelect={(id, card) => expandIntoPage(card, serviceColors[id], () => chooseService(id))} />
+    );
+  }
 
   const { questions, intro } = quoteFlows[service];
   const contactStep = questions.length;
@@ -48,7 +67,7 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
 
   if (submitted) {
     return (
-      <div className="flex flex-1 flex-col items-start justify-center">
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start justify-center">
         <h1 className="text-4xl font-semibold tracking-tight">Thanks, {contact.name.split(" ")[0]}!</h1>
         <p className="mt-4 opacity-70">
           We&apos;ve received your {serviceName.toLowerCase()} enquiry and will be in touch at {contact.email}.
@@ -91,7 +110,7 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 animate-[fade-in_0.5s_ease_both] flex-col motion-reduce:animate-none">
       <header>
         <p className="text-sm uppercase tracking-widest opacity-60">{serviceName} quote</p>
         {step === 0 && <p className="mt-2 opacity-70">{intro}</p>}
@@ -111,6 +130,10 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
                 question={question}
                 value={answers[question.id]}
                 onChange={(value) => setAnswers((a) => ({ ...a, [question.id]: value }))}
+                onCommit={() => {
+                  window.clearTimeout(advanceTimer.current);
+                  advanceTimer.current = window.setTimeout(next, AUTO_ADVANCE_MS);
+                }}
               />
             </div>
           </>

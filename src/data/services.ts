@@ -1,4 +1,4 @@
-import type { Discipline, Service } from "@/types";
+import type { CardColors, Discipline, Service } from "@/types";
 
 /** Single source of truth for the three disciplines. Used by Home, Projects and Quote. */
 export const services: Service[] = [
@@ -21,6 +21,13 @@ export const services: Service[] = [
     icon: "■",
   },
 ];
+
+/** Colours of each service's 3D card, reused by the quote flow it opens. */
+export const serviceColors: Record<Discipline, CardColors> = {
+  product: { bg: "#ffffff", fg: "#131314" },
+  graphic: { bg: "#024bb9", fg: "#bdf059" },
+  interior: { bg: "#bdf059", fg: "#131314" },
+};
 
 export const disciplineIds = services.map((s) => s.id);
 

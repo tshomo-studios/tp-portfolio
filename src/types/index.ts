@@ -7,13 +7,29 @@ export interface Service {
   icon: string;
 }
 
+/** Background and text colour of a service card (and of its quote flow). */
+export interface CardColors {
+  bg: string;
+  fg: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   discipline: Discipline;
-  summary: string;
-  year: number;
+  /** Shown under the title when the project is opened. */
+  summary?: string;
+  year?: number;
+  /** Shown beside the list when the project is opened, e.g. /projects/art-toy.png */
   image?: string;
+}
+
+export interface ProjectCategory {
+  discipline: Discipline;
+  /** Short line under the "Projects:" label at the top of the panel. */
+  intro: string;
+  /** Small paragraphs under the rule at the bottom of the panel. */
+  notes: string[];
 }
 
 export type QuestionType = "single" | "multi" | "text" | "range" | "date";

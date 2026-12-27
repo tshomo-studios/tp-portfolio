@@ -4,6 +4,8 @@ interface Props {
   question: Question;
   value: Answer | undefined;
   onChange: (value: Answer) => void;
+  /** Called after a final choice (single-choice questions), e.g. to move on. */
+  onCommit?: () => void;
 }
 
 const optionClass = (selected: boolean) =>
@@ -15,13 +17,21 @@ const inputClass =
   "w-full rounded-xl border border-foreground/15 bg-transparent px-4 py-3 outline-none focus:border-foreground";
 
 /** Renders a single question based on its `type`. Add new types here. */
-export function StepRenderer({ question, value, onChange }: Props) {
+export function StepRenderer({ question, value, onChange, onCommit }: Props) {
   switch (question.type) {
     case "single":
       return (
         <div className="grid gap-3 sm:grid-cols-2">
           {question.options?.map((option) => (
-            <button key={option} type="button" onClick={() => onChange(option)} className={optionClass(value === option)}>
+            <button
+              key={option}
+              type="button"
+              onClick={() => {
+                onChange(option);
+                onCommit?.();
+              }}
+              className={optionClass(value === option)}
+            >
               {option}
             </button>
           ))}
