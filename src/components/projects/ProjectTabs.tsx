@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { getService } from "@/data/services";
+import { getService, isDiscipline } from "@/data/services";
+import { useSearchParams } from "next/navigation";
+import { assetPath } from "@/lib/assets";
 import { projectCategories, projectTabOrder, projects } from "@/data/projects";
 import type { Discipline } from "@/types";
 
@@ -16,7 +18,9 @@ const themes: Record<Discipline, PanelTheme> = {
 };
 
 export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
-  const [active, setActive] = useState<Discipline>(initialTab);
+  const searchParams = useSearchParams();
+  const queryTab = searchParams.get("tab");
+  const [active, setActive] = useState<Discipline>(isDiscipline(queryTab) ? queryTab : initialTab);
   const [openId, setOpenId] = useState<string | null>(null);
 
   function select(id: Discipline) {
@@ -96,7 +100,7 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
 
           {open?.image && (
             <div className="relative aspect-square w-full max-w-md shrink-0 lg:w-[40%]">
-              <Image src={open.image} alt={open.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+              <Image src={assetPath(open.image)} alt={open.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
             </div>
           )}
         </div>

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { submitQuote } from "@/app/quote/actions";
+import { useSearchParams } from "next/navigation";
 import { quoteFlows } from "@/data/quote-flows";
-import { getService, serviceColors } from "@/data/services";
+import { getService, isDiscipline, serviceColors } from "@/data/services";
 import type { Answers, ContactDetails, Discipline, Question } from "@/types";
 import { QuoteSelector } from "./QuoteSelector";
 import { StepRenderer } from "./StepRenderer";
@@ -25,7 +25,9 @@ function isAnswered(question: Question, answers: Answers) {
 }
 
 export function QuoteFlow({ initialService }: { initialService: Discipline | null }) {
-  const [service, setService] = useState<Discipline | null>(initialService);
+  const searchParams = useSearchParams();
+  const queryService = searchParams.get("service");
+  const [service, setService] = useState<Discipline | null>(isDiscipline(queryService) ? queryService : initialService);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [contact, setContact] = useState<ContactDetails>(emptyContact);
@@ -49,7 +51,7 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
     setStep(0);
     setAnswers({});
     setError(null);
-    window.history.replaceState(null, "", id ? `?service=${id}` : "/quote");
+    window.history.replaceState(null, "", id ? `?service=${id}` : window.location.pathname);
   }
 
   // Step 0: pick a service. The clicked card expands to fill the screen first.
@@ -103,9 +105,20 @@ export function QuoteFlow({ initialService }: { initialService: Discipline | nul
   function submit() {
     setError(null);
     startTransition(async () => {
-      const result = await submitQuote({ service: service!, answers, contact });
-      if (result.ok) setSubmitted(true);
-      else setError(result.error);
+      const missing = questions.find((question) => !isAnswered(question, answers));
+      if (missing) {
+        setError(`Missing answer: ${missing.label}`);
+        return;
+      }
+      if (!contact.name.trim()) {
+        setError("Name is required");
+        return;
+      }
+      if (!/\S+@\S+\.\S+/.test(contact.email)) {
+        setError("A valid email is required");
+        return;
+      }
+      setSubmitted(true);
     });
   }
 

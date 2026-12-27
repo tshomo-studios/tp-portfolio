@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/assets";
 import { ClipRevealText } from "./ClipRevealText";
 
 // Draft copy: replace with the real bio, experience and clients.
@@ -14,7 +15,7 @@ export function About() {
     <section id="about" className="py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-center">
         <Image
-          src="/about-portrait.jpeg"
+          src={assetPath("/about-portrait.jpeg")}
           alt="Portrait of Thapelo Ramahlo"
           width={1024}
           height={1024}

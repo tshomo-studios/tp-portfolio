@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { assetPath } from "@/lib/assets";
 import { Marquee } from "./Marquee";
 
 const links = [
@@ -18,7 +19,7 @@ export function Header() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link href="/" aria-label="Home" className="flex items-center">
           {/* Logo artwork is black-on-transparent: inverted on dark backgrounds (see --logo-invert). */}
-          <Image src="/logo.png" alt="Logo" width={36} height={36} priority className="invert-(--logo-invert)" />
+          <Image src={assetPath("/logo.png")} alt="Logo" width={36} height={36} priority className="invert-(--logo-invert)" />
         </Link>
         <ul className="flex gap-8 text-base font-bold tracking-tight uppercase">
           {links.map((link) => {

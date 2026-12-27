@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/assets";
 import { RotatingRole } from "./RotatingRole";
 import { WaveIllustration } from "./WaveIllustration";
 
@@ -28,7 +29,7 @@ export function Hero() {
         {/* Centre: portrait with the "Hi" badge */}
         <div className="relative">
           <Image
-            src="/hero-portrait.png"
+            src={assetPath("/hero-portrait.png")}
             alt="Portrait of Thapelo Ramahlo"
             width={1024}
             height={1024}

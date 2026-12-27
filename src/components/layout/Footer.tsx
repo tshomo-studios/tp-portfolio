@@ -1,7 +1,7 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/assets";
 
-async function CopyrightYear() {
-  "use cache";
+function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
@@ -35,7 +35,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 pt-8 pb-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <Image
-            src="/logo.png"
+            src={assetPath("/logo.png")}
             alt="Logo"
             width={117}
             height={117}
