@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
-import { Antonio, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HideOn } from "@/components/layout/HideOn";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-// Condensed display face for the hero headline, as in portfolio-v2.
-const antonio = Antonio({
-  variable: "--font-antonio",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const bueno = localFont({
+  src: "./fonts/Bueno-VF.ttf",
+  variable: "--font-bueno",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -34,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${antonio.variable} h-full antialiased`}
+      className={`${bueno.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Header />
