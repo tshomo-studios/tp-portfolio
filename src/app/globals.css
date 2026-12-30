@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Bueno";
+  src: url("https://media-ramahlo.njmtech.co.za/site/fonts/Bueno-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #0a0a0a;
   --foreground: #ededed;
@@ -12,9 +20,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-bueno);
-  --font-mono: var(--font-bueno);
-  --font-display: var(--font-bueno);
+  --font-sans: "Bueno", sans-serif;
+  --font-mono: "Bueno", sans-serif;
+  --font-display: "Bueno", sans-serif;
   --color-accent: #c7ff4a;
   --animate-marquee: marquee 40s linear infinite;
 
@@ -58,5 +66,5 @@ body {
   color: var(--foreground);
   /* Smooth recolouring, e.g. when leaving a quote flow. */
   transition: background-color 0.5s ease, color 0.5s ease;
-  font-family: var(--font-bueno), sans-serif;
+  font-family: "Bueno", sans-serif;
 }

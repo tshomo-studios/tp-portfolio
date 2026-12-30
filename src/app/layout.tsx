@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HideOn } from "@/components/layout/HideOn";
-
-const bueno = localFont({
-  src: "./fonts/Bueno-VF.ttf",
-  variable: "--font-bueno",
-  weight: "100 900",
-  style: "normal",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -23,10 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${bueno.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
