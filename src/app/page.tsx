@@ -7,11 +7,16 @@ import { TileScrollShowcase } from "@/components/home/TileScrollShowcase";
 export default function HomePage() {
   return (
     <>
-      <TileScrollShowcase>
+      <TileScrollShowcase
+        after={
+          <>
+            <AboutHeadline />
+            <About />
+          </>
+        }
+      >
         <Hero />
       </TileScrollShowcase>
-      <AboutHeadline />
-      <About />
       <Services />
     </>
   );

@@ -3,6 +3,7 @@ import { mediaPath } from "@/lib/assets";
 
 type TileScrollRigOptions = {
   onHover?: (label: string | null) => void;
+  onProgress?: (progress: number) => void;
 };
 
 type TilePiece = {
@@ -266,6 +267,7 @@ export class TileScrollRig {
     this.animationFrame = 0;
     if (!this.renderer || !this.isVisible) return;
     this.progress = this.reducedMotion ? this.targetProgress : THREE.MathUtils.lerp(this.progress, this.targetProgress, 0.075);
+    this.options.onProgress?.(this.progress);
     this.animateScene(this.progress);
     this.renderer.render(this.scene, this.camera);
     this.animationFrame = requestAnimationFrame(this.render);
