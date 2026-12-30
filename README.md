@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ramahlo Studio
 
-## Getting Started
+Portfolio website for Ramahlo Studio, showcasing product, graphic, and interior design services.
 
-First, run the development server:
+The site includes:
+
+- A responsive landing page with animated studio content
+- Project browsing organized by design discipline
+- An interactive quote flow for product, graphic, and interior design enquiries
+- Local Bueno variable typography
+- GSAP-powered motion and Tailwind CSS styling
+
+## Tech stack
+
+- Next.js 16 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- GSAP
+- Zod
+- Bueno variable font (`src/app/fonts/Bueno-VF.ttf`)
+
+## Getting started
+
+### Requirements
+
+- Node.js 20 or newer
+- npm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/                 # App Router pages, layout, global styles, and local fonts
+├── components/
+│   ├── home/            # Landing page sections
+│   ├── layout/          # Header, footer, marquee, and layout helpers
+│   ├── projects/        # Project discipline tabs and project details
+│   ├── quote/           # Quote questionnaire and submission flow
+│   └── shared/          # Reusable service and UI components
+├── data/                # Services, projects, and quote-flow definitions
+└── types/               # Shared TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Static assets such as portraits, logos, and project imagery are stored in `public/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing content
 
-## Deploy on Vercel
+- Update services in `src/data/services.ts`.
+- Update project names and categories in `src/data/projects.ts`.
+- Update quote questions in `src/data/quote-flows.ts`.
+- Update site metadata in `src/app/layout.tsx`.
+- Update global colors, typography tokens, and animations in `src/app/globals.css`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Production checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before opening a pull request or deploying, run:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Deployment
+
+The application can be deployed to any platform that supports Next.js. The production server is started with:
+
+```bash
+npm run start
+```
+
+If deploying as a static site, configure the Next.js output and hosting workflow for the target platform before deployment. The quote flow currently validates and completes in the browser; connecting submissions to email, a CRM, or a database can be added later.
