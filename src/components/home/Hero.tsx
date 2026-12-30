@@ -11,11 +11,25 @@ const headline = "font-display text-[3.5rem] leading-[3.875rem] font-bold tracki
  */
 export function Hero() {
   return (
-    <div
+    <section
       id="hero"
-      className="flex h-full min-h-[calc(100dvh-var(--header-h))] items-center justify-center overflow-hidden px-6 py-12 text-white"
+      className="relative flex min-h-[calc(100dvh-var(--header-h))] items-center justify-center overflow-hidden px-6 py-12"
     >
-      <div className="grid w-full max-w-300 grid-cols-1 items-center justify-items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
+      <video
+        className="absolute inset-0 size-full object-cover"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster="/hero-portrait.png"
+        aria-hidden="true"
+      >
+        <source src="/hero-background.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+
+      <div className="relative z-10 grid w-full max-w-300 grid-cols-1 items-center justify-items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
         {/* Left: name + rotating role */}
         <div className="flex flex-col items-center lg:items-end">
           <div className="flex flex-col items-center lg:items-start">
@@ -57,6 +71,6 @@ export function Hero() {
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

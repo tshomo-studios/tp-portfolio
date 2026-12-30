@@ -7,7 +7,6 @@ The site includes:
 - A responsive landing page with animated studio content
 - Project browsing organized by design discipline
 - An interactive quote flow for product, graphic, and interior design enquiries
-- A scroll-driven Three.js material and waterjet showcase
 - Local Bueno variable typography
 - GSAP-powered motion and Tailwind CSS styling
 
@@ -17,7 +16,6 @@ The site includes:
 - React 19 and TypeScript
 - Tailwind CSS 4
 - GSAP
-- Three.js
 - Zod
 - Bueno variable font (`src/app/fonts/Bueno-VF.ttf`)
 
@@ -67,27 +65,6 @@ src/
 ```
 
 Static assets such as portraits, logos, and project imagery are stored in `public/`.
-The prepared Three.js media references and loops are stored in `public/assets/`.
-
-## Scroll showcase
-
-The homepage includes a scroll-driven Three.js canvas in `src/three/TileScrollRig.ts`, mounted by
-`src/components/home/TileScrollShowcase.tsx`. Its sequence moves through stepped tile geometry,
-hoverable finish swatches, and a CAD-to-waterjet transition.
-
-The media assets can be regenerated from the source WhatsApp video with:
-
-```bash
-./scripts/prep-video.sh "/path/to/WhatsApp Video 2026-12-30 at 12.28.46.mp4"
-```
-
-The rig pauses its render loop and video textures outside the viewport, respects reduced-motion
-preferences, and disposes its renderer, geometries, materials, and textures on unmount.
-
-The hero video is served from the R2 CDN at
-`https://media-ramahlo.njmtech.co.za/hero/hero-background.mp4`. Override it at build time with
-`NEXT_PUBLIC_HERO_VIDEO_URL` if needed; `public/hero-background.mp4` remains as a local fallback
-asset.
 
 ## Editing content
 
