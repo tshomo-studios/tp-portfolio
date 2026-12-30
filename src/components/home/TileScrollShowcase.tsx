@@ -35,7 +35,7 @@ export function TileScrollShowcase({ children, after }: { children: ReactNode; a
 
   return (
     <section ref={sectionRef} className="relative bg-[#111] text-white">
-      <div className="sticky top-[var(--header-h)] z-0 h-[calc(100dvh-var(--header-h))] overflow-hidden">
+      <div className="sticky top-[var(--header-h)] h-[calc(100dvh-var(--header-h))] overflow-hidden">
         <video
           className="absolute inset-0 z-0 size-full object-cover"
           autoPlay
@@ -49,12 +49,12 @@ export function TileScrollShowcase({ children, after }: { children: ReactNode; a
           <source src={heroVideoSrc} type="video/mp4" />
         </video>
         <div className="absolute inset-0 z-0 bg-black/40" aria-hidden="true" />
-        <div ref={canvasHostRef} className="absolute inset-0 z-10" />
+        <div ref={canvasHostRef} className="absolute inset-0 z-30" />
       </div>
       <div ref={sequenceRef} className="relative z-10 -mt-[calc(100dvh-var(--header-h))] h-[300vh]">
         <div className="h-[calc(100dvh-var(--header-h))]">{children}</div>
       </div>
-      <div className="relative z-20">{after}</div>
+      <div className="relative z-20 bg-background text-foreground">{after}</div>
     </section>
   );
 }
