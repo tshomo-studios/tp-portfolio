@@ -23,6 +23,8 @@ export function TileScrollShowcase({ children, after }: { children: ReactNode; a
         canvasHostRef.current?.style.setProperty("height", `${height}%`);
         canvasHostRef.current?.style.setProperty("left", `${100 - width}%`);
         canvasHostRef.current?.style.setProperty("top", `${settle * 4}%`);
+        canvasHostRef.current?.style.setProperty("right", "auto");
+        canvasHostRef.current?.style.setProperty("bottom", "auto");
         canvasHostRef.current?.style.setProperty("border-radius", `${settle * 1.5}rem`);
         canvasHostRef.current?.style.setProperty("overflow", "hidden");
       },
