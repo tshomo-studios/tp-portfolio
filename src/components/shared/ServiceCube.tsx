@@ -61,6 +61,7 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
 
   useGSAP(() => {
     const el = cube.current!;
+    const hitArea = box.current!;
     const mm = gsap.matchMedia();
 
     mm.add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
@@ -92,7 +93,7 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
 
       const onMove = (event: MouseEvent) => {
         if (!isFlipped) return;
-        const bounds = el.getBoundingClientRect();
+        const bounds = hitArea.getBoundingClientRect();
         const offsetX = (event.clientX - (bounds.left + bounds.width / 2)) / bounds.width;
         const offsetY = (event.clientY - (bounds.top + bounds.height / 2)) / bounds.height;
         gsap.to(rotation, {
@@ -105,13 +106,13 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
         });
       };
 
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mouseleave", onLeave);
-      el.addEventListener("mousemove", onMove);
+      hitArea.addEventListener("mouseenter", onEnter);
+      hitArea.addEventListener("mouseleave", onLeave);
+      hitArea.addEventListener("mousemove", onMove);
       return () => {
-        el.removeEventListener("mouseenter", onEnter);
-        el.removeEventListener("mouseleave", onLeave);
-        el.removeEventListener("mousemove", onMove);
+        hitArea.removeEventListener("mouseenter", onEnter);
+        hitArea.removeEventListener("mouseleave", onLeave);
+        hitArea.removeEventListener("mousemove", onMove);
         gsap.set(el, { rotationX: 0, rotationY: 0, z: -D / 2 });
       };
     });
