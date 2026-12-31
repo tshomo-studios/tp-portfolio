@@ -208,3 +208,7 @@ export const projectCategories: Record<Discipline, ProjectCategory> = {
     ],
   },
 };
+
+export function getProjectById(id: string): Project | undefined {
+  return projects.find((project) => project.id === id);
+}

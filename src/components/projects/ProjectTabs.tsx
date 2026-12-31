@@ -100,7 +100,7 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
             {open ? (
               <ProjectTemplate project={open} />
             ) : (
-              <div className="flex min-h-[26rem] items-center justify-center rounded-xl border border-dashed border-current/25 p-8 text-center">
+              <div className="flex min-h-104 items-center justify-center rounded-xl border border-dashed border-current/25 p-8 text-center">
                 <p className="max-w-xs text-sm uppercase opacity-70">Select a project to preview its template content and images.</p>
               </div>
             )}

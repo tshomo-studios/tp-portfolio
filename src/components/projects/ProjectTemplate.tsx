@@ -35,7 +35,7 @@ export function ProjectTemplate({ project }: Props) {
       </dl>
 
       {hero && (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-current/15 bg-black/10">
+        <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-current/15 bg-black/10">
           <Image
             src={assetPath(hero.src)}
             alt={hero.alt}
