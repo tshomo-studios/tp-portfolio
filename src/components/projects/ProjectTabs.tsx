@@ -12,7 +12,7 @@ type PanelTheme = { bg: string; fg: string; accent: string };
 
 // Panel colours per category. Graphic uses the lime/black set from the Services cards.
 const themes: Record<Discipline, PanelTheme> = {
-  interior: { bg: "#ebebea", fg: "#131314", accent: "#131314" },
+  interior: { bg: "#ebebea", fg: "#131314", accent: "#024bb9" },
   product: { bg: "#024bb9", fg: "#ffffff", accent: "#bdf059" },
   graphic: { bg: "#bdf059", fg: "#131314", accent: "#131314" },
 };
@@ -33,9 +33,6 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
   const theme = themes[active];
   const category = projectCategories[active];
   const list = projects.filter((p) => p.discipline === active);
-  const open = list.find((p) => p.id === openId);
-  // When the highlight colour is the text colour, dim the other items instead.
-  const dimOthers = theme.accent === theme.fg;
 
   return (
     <div
@@ -69,17 +66,18 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
           <p className="opacity-80">{category.intro}</p>
         </div>
 
-        <div className="mt-6 flex flex-1 flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <ul className="font-display text-5xl leading-[1.05] font-bold uppercase sm:text-6xl lg:text-7xl">
+        <div className="mt-6 flex-1">
+          <ul className="w-full">
             {list.map((project) => {
               const isOpen = project.id === openId;
               return (
                 <li key={project.id}>
                   <button
                     aria-expanded={isOpen}
+                    aria-controls={`accordion-${project.id}`}
                     onClick={() => setOpenId(isOpen ? null : project.id)}
-                    className={`group flex items-center gap-6 text-left uppercase transition ${
-                      isOpen ? "text-(--panel-accent)" : dimOthers && openId ? "opacity-40 hover:opacity-100" : "hover:text-(--panel-accent)"
+                    className={`group flex items-center gap-6 text-left font-display text-5xl leading-[1.05] font-bold uppercase transition sm:text-6xl lg:text-7xl ${
+                      isOpen ? "text-(--panel-accent)" : openId ? "opacity-40 hover:text-(--panel-accent) hover:opacity-100" : "hover:text-(--panel-accent)"
                     }`}
                   >
                     {project.title}
@@ -90,19 +88,54 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
                       +
                     </span>
                   </button>
-                  {isOpen && project.summary && (
-                    <p className="mt-2 mb-4 max-w-md font-sans text-sm font-normal normal-case">{project.summary}</p>
-                  )}
+
+                  <div
+                    id={`accordion-${project.id}`}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="grid gap-6 pt-4 pb-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8">
+                        <div className="flex min-h-56 flex-col justify-between gap-6 font-sans normal-case md:min-h-72">
+                          <div className="space-y-3">
+                            <h3 className="font-display text-2xl leading-none font-bold uppercase sm:text-3xl">
+                              {project.title}
+                            </h3>
+                            <p className="text-sm leading-relaxed opacity-80">
+                              {project.summary ?? "Project details coming soon."}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            disabled
+                            className="w-full cursor-not-allowed bg-[#131314] px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-[#bdf059] uppercase"
+                          >
+                            View Project
+                          </button>
+                        </div>
+
+                        <div className="relative min-h-56 w-full md:min-h-72">
+                          {project.image && (
+                            <Image
+                              src={assetPath(project.image)}
+                              alt={project.title}
+                              fill
+                              sizes="(min-width: 768px) 66vw, 100vw"
+                              className="object-contain"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </li>
               );
             })}
           </ul>
-
-          {open?.image && (
-            <div className="relative aspect-square w-full max-w-md shrink-0 lg:w-[40%]">
-              <Image src={assetPath(open.image)} alt={open.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
-            </div>
-          )}
         </div>
 
         <div className="mt-12 border-t-2 border-current pt-3 text-xs leading-snug">
