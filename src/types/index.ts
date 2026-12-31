@@ -13,6 +13,11 @@ export interface CardColors {
   fg: string;
 }
 
+export interface ProjectMedia {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -22,6 +27,12 @@ export interface Project {
   year?: number;
   /** Shown beside the list when the project is opened, e.g. /projects/art-toy.png */
   image?: string;
+  location?: string;
+  services?: string[];
+  /** Rich content paragraphs shown in the project template panel. */
+  body?: string[];
+  /** Optional gallery. The first item is treated as the hero image. */
+  gallery?: ProjectMedia[];
 }
 
 export interface ProjectCategory {

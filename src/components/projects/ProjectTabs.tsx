@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { getService, isDiscipline } from "@/data/services";
 import { useSearchParams } from "next/navigation";
-import { assetPath } from "@/lib/assets";
 import { projectCategories, projectTabOrder, projects } from "@/data/projects";
 import type { Discipline } from "@/types";
+import { ProjectTemplate } from "./ProjectTemplate";
 
 type PanelTheme = { bg: string; fg: string; accent: string };
 
@@ -69,8 +68,8 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
           <p className="opacity-80">{category.intro}</p>
         </div>
 
-        <div className="mt-6 flex flex-1 flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <ul className="font-display text-5xl leading-[1.05] font-bold uppercase sm:text-6xl lg:text-7xl">
+        <div className="mt-6 grid flex-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start">
+          <ul className="font-display text-5xl leading-[1.05] font-bold uppercase sm:text-6xl lg:text-[4.25rem]">
             {list.map((project) => {
               const isOpen = project.id === openId;
               return (
@@ -78,11 +77,12 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
                   <button
                     aria-expanded={isOpen}
                     onClick={() => setOpenId(isOpen ? null : project.id)}
-                    className={`group flex items-center gap-6 text-left uppercase transition ${
+                    className={`group flex items-center gap-4 text-left uppercase transition ${
                       isOpen ? "text-(--panel-accent)" : dimOthers && openId ? "opacity-40 hover:opacity-100" : "hover:text-(--panel-accent)"
                     }`}
                   >
                     {project.title}
+                    {project.year && <span className="text-base font-medium opacity-70 sm:text-lg">({project.year})</span>}
                     <span
                       aria-hidden="true"
                       className={`font-sans text-4xl font-extralight transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
@@ -90,19 +90,21 @@ export function ProjectTabs({ initialTab }: { initialTab: Discipline }) {
                       +
                     </span>
                   </button>
-                  {isOpen && project.summary && (
-                    <p className="mt-2 mb-4 max-w-md font-sans text-sm font-normal normal-case">{project.summary}</p>
-                  )}
+                  {isOpen && project.summary && <p className="mt-2 mb-4 max-w-md font-sans text-sm font-normal normal-case opacity-85">{project.summary}</p>}
                 </li>
               );
             })}
           </ul>
 
-          {open?.image && (
-            <div className="relative aspect-square w-full max-w-md shrink-0 lg:w-[40%]">
-              <Image src={assetPath(open.image)} alt={open.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
-            </div>
-          )}
+          <div className="rounded-2xl border border-current/20 p-5 sm:p-6 lg:sticky lg:top-5">
+            {open ? (
+              <ProjectTemplate project={open} />
+            ) : (
+              <div className="flex min-h-[26rem] items-center justify-center rounded-xl border border-dashed border-current/25 p-8 text-center">
+                <p className="max-w-xs text-sm uppercase opacity-70">Select a project to preview its template content and images.</p>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="mt-12 border-t-2 border-current pt-3 text-xs leading-snug">
