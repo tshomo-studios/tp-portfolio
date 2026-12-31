@@ -8,7 +8,8 @@ import type { CardColors, Service } from "@/types";
 
 gsap.registerPlugin(useGSAP);
 
-const PARALLAX_STRENGTH = 40;
+const TILT_X_STRENGTH = 12;
+const TILT_Y_STRENGTH = 24;
 
 // Card size, as in the reference (Animmaster/3D-CARDS).
 const W = 300;
@@ -97,8 +98,8 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
         const offsetX = (event.clientX - (bounds.left + bounds.width / 2)) / bounds.width;
         const offsetY = (event.clientY - (bounds.top + bounds.height / 2)) / bounds.height;
         gsap.to(rotation, {
-          tiltY: offsetX * PARALLAX_STRENGTH,
-          tiltX: -offsetY * PARALLAX_STRENGTH,
+          tiltY: offsetX * TILT_Y_STRENGTH,
+          tiltX: -offsetY * TILT_X_STRENGTH,
           duration: 0.6,
           ease: "power2.out",
           overwrite: "auto",
