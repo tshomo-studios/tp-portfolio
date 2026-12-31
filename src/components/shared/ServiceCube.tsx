@@ -137,9 +137,8 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
     </>
   );
 
-  // The 3D box is a plain div *inside* the link/button: Firefox wraps a
-  // button's contents in an anonymous box that flattens preserve-3d, which
-  // breaks the cube when the button itself is the 3D element.
+  // Keep the 3D box as a plain div inside the interactive wrapper so the
+  // wrapper never becomes part of the preserve-3d transform context.
   const card = (
     <div
       ref={box}
@@ -160,8 +159,20 @@ export function ServiceCube({ service, colors, label, href, onSelect }: Props) {
       {card}
     </Link>
   ) : (
-    <button type="button" aria-label={label} onClick={() => onSelect?.(box.current!)} className={`${wrapper} p-0`}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      onClick={() => onSelect?.(box.current!)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect?.(box.current!);
+        }
+      }}
+      className={wrapper}
+    >
       {card}
-    </button>
+    </div>
   );
 }
