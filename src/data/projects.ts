@@ -12,10 +12,39 @@ export const projects: Project[] = [
   { id: "art-toy", discipline: "product", title: "Art Toy Design" },
   { id: "tile-product", discipline: "product", title: "Tile Design" },
   { id: "car-parts", discipline: "product", title: "Car Parts" },
-  { id: "logohub-tshomo", discipline: "graphic", title: "Logohub: Tshomo" },
-  { id: "logohub-rada", discipline: "graphic", title: "Logohub: Rada" },
-  { id: "tile-graphic", discipline: "graphic", title: "Tile Design" },
-  { id: "brand-development", discipline: "graphic", title: "Brand Development" },
+  {
+    id: "rada",
+    discipline: "graphic",
+    title: "Rada",
+    category: "Sportswear",
+    logoKey: "rada",
+  },
+  {
+    id: "tshomo-studios",
+    discipline: "graphic",
+    title: "Tshomo Studios",
+    category: "Animation and video games",
+    logoKey: "tshomo",
+  },
+  {
+    id: "mark-03",
+    discipline: "graphic",
+    title: "Logo Mark",
+    logoKey: "mark",
+  },
+  {
+    id: "maxhosa-lifestyle",
+    discipline: "graphic",
+    title: "Maxhosa Lifestyle",
+    logoKey: "maxhosa",
+  },
+  {
+    id: "umpheko",
+    discipline: "graphic",
+    title: "Umpheko",
+    category: "Food and culinary",
+    logoKey: "umpheko",
+  },
 ];
 
 // Intro text adapted from the mock-up. TODO: replace with final copy.
@@ -36,9 +65,7 @@ export const projectCategories: Record<Discipline, ProjectCategory> = {
   },
   graphic: {
     discipline: "graphic",
-    intro: "Graphic design work showing the skills I developed working with the companies and clients who approached me for my services.",
-    notes: [
-      "Graphic design work showing the skills I developed working with the companies and clients who approached me for my services.",
-    ],
+    intro: "Ideas in many design industries makes me a master of none. However, I believe they all tread into something meaningful.",
+    notes: [],
   },
 };

@@ -13,15 +13,21 @@ export interface CardColors {
   fg: string;
 }
 
+export type GraphicLogoKey = "rada" | "tshomo" | "mark" | "maxhosa" | "umpheko";
+
 export interface Project {
   id: string;
   title: string;
   discipline: Discipline;
   /** Shown under the title when the project is opened. */
   summary?: string;
+  /** Short sector label shown in the graphic design showcase footnotes. */
+  category?: string;
   year?: number;
   /** Shown beside the list when the project is opened, e.g. /projects/art-toy.png */
   image?: string;
+  /** Inline vector logo key used by the graphic design showcase grid. */
+  logoKey?: GraphicLogoKey;
 }
 
 export interface ProjectCategory {

@@ -32,6 +32,7 @@ function createSteppedShape() {
 
 function createVideo(src: string) {
   const video = document.createElement("video");
+  video.crossOrigin = "anonymous";
   video.src = src;
   video.muted = true;
   video.loop = true;
